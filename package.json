@@ -1,0 +1,19 @@
+{
+  "name": "devtinderbackend",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+   "start":"nodemon src/app.js"  },
+  "keywords": [
+    "[js",
+    "nodejs.",
+    "backend]"
+  ],
+  "author": "Reshma",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "express": "^5.2.1",
+    "nodemon": "^3.1.11"
+  }
+}
