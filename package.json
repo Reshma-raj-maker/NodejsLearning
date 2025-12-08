@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-   "start":"nodemon src/app.js"  },
+    "start": "nodemon src/app.js"
+  },
   "keywords": [
     "[js",
     "nodejs.",
@@ -13,7 +14,9 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "cors": "^2.8.5",
     "express": "^5.2.1",
+    "mongoose": "^9.0.1",
     "nodemon": "^3.1.11"
   }
 }

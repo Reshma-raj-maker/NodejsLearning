@@ -44,23 +44,46 @@ const app = express();
 // app.listen(3000, () => {
 //   console.log("working");
 // });
-const {Authentication,AuthenticationUser}=require("./AdminModule/Auth")
+// const {Authentication,AuthenticationUser}=require("./AdminModule/Auth")
 
-app.use("/admin",Authentication);
-app.use("/user",AuthenticationUser);
-app.get("/admin/getdata", (req, res) => {
-  res.send("hello");
-});
+// app.use("/admin",Authentication);
+// app.use("/user",AuthenticationUser);
+// app.get("/admin/getdata", (req, res) => {
+//   res.send("hello");
+// });
 
-app.delete("/admin/delete", (req, res) => {
-  res.send("data deleted");
+// app.delete("/admin/delete", (req, res) => {
+//   res.send("data deleted");
+// });
+// app.get("/user",(req,res)=>{
+//   res.send("user data")
+// })
+// app.get("/user/data",(req,res)=>{
+//   res.send("user data data data data")
+// })
+const cors=require("cors")
+const connectDB = require("./config/database.js");
+const UserModel = require("./model/user.js");
+app.use(express.json())
+app.use(cors())
+app.post("/signup", async (req, res) => {
+ 
+  const user = new UserModel(req.body);
+  try{
+ await user.save();
+  res.send("successfully saved");
+  }
+ catch(err){
+  res.status(400).send(err)
+ }
 });
-app.get("/user",(req,res)=>{
-  res.send("user data")
-})
-app.get("/user/data",(req,res)=>{
-  res.send("user data data data data")
-})
-app.listen(3000, () => {
-  console.log("working");
-});
+connectDB()
+  .then(() => {
+    console.log("connected successfully");
+    app.listen(3000, () => {
+      console.log("working");
+    });
+  })
+  .catch((err) => {
+    console.log("not connected");
+  });
