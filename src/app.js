@@ -61,21 +61,57 @@ const app = express();
 // app.get("/user/data",(req,res)=>{
 //   res.send("user data data data data")
 // })
-const cors=require("cors")
+const cors = require("cors");
 const connectDB = require("./config/database.js");
 const UserModel = require("./model/user.js");
-app.use(express.json())
-app.use(cors())
+app.use(express.json());
+app.use(cors());
 app.post("/signup", async (req, res) => {
- 
   const user = new UserModel(req.body);
-  try{
- await user.save();
-  res.send("successfully saved");
+  try {
+    await user.save();
+    res.send("successfully saved");
+  } catch (err) {
+    res.status(400).send(err);
   }
- catch(err){
-  res.status(400).send(err)
- }
+});
+app.get("/user/:id", async (req, res) => {
+  //const userEmail = req.query.emailId;
+  try {
+    const users = await UserModel.findById(req.params.id);
+    res.send(users);
+  } catch (err) {
+    res.status(400).send("cannot find");
+  }
+});
+app.get("/feed", async (req, res) => {
+  try {
+    const users = await UserModel.find({});
+    res.send(users);
+  } catch (err) {
+    res.status(400).send("cannot find");
+  }
+});
+app.delete("/user", async (req, res) => {
+  const userId = req.body.userId;
+  try {
+    const users = await UserModel.findByIdAndDelete(userId);
+    res.send("successfully deleted");
+  } catch (err) {
+    res.status(400).send("cannot find");
+  }
+});
+
+app.patch("/user", async (req, res) => {
+  const email = req.body.emailId;
+  const data = req.body;
+  try {
+    const users = await UserModel.findOneAndUpdate({email}, data,{returnDocument:'before'});
+    console.log(users)
+    res.send("updated successfully");
+  } catch (err) {
+    res.status(400).send("couldnt update");
+  }
 });
 connectDB()
   .then(() => {
