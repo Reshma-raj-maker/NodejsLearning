@@ -1,20 +1,19 @@
-const Authentication=(req, res, next) => {
-  const token = "aabbccdd";
-  const isvalid = token === "aabbccdd";
-  if (!isvalid) {
-    res.status(401).send("invalid");
-  } else {
+const jwt = require("jsonwebtoken");
+const UserModel=require("../model/user")
+const AuthenticationUser = async (req, res, next) => {
+  try {
+    const { token } = req.cookies;
+    const decodedObj = await jwt.verify(token, "DevTinder@reshma");
+    const { _id } = decodedObj;
+    const user = await UserModel.findById(_id);
+    console.log(user)
+    if (!user) {
+      throw new Error("user not found");
+    }
+    req.user=user;
     next();
+  } catch (err) {
+    res.status(400).send(err)
   }
-}
-
-const AuthenticationUser=(req, res, next) => {
-  const token = "user";
-  const isvalid = token === "userd";
-  if (!isvalid) {
-    res.status(401).send("invalid");
-  } else {
-    next();
-  }
-}
-module.exports={Authentication,AuthenticationUser}
+};
+module.exports = { AuthenticationUser };
